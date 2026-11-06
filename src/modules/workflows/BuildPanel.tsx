@@ -20,9 +20,7 @@ type Props = {
   /** The Feature of the focused tab, if the focused tab is a Feature tab. */
   activeFeature: { repoRoot: string; feature: string } | null;
   onOpenFeature: (repoRoot: string, feature: string) => void;
-  /** The palette's "New feature". */
   onNewFeature: () => void;
-  /** The palette's "Open repo". */
   onOpenRepo: () => void;
 };
 
@@ -268,6 +266,7 @@ export function BuildPanel({
   // Never show the previous Space's rows while the new Space's list loads.
   // biome-ignore lint/correctness/useExhaustiveDependencies: clears on a Space switch only
   useEffect(() => {
+    seq.current++; // a load from the old Space must not land
     setLoaded(null);
     setProblem(null);
   }, [root]);
