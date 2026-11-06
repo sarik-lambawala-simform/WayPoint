@@ -1,9 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  type Catalog,
-  type ProgressUpdate,
-  recordProgress,
-} from "./lib/api";
+import { type Catalog, type ProgressUpdate, recordProgress } from "./lib/api";
+import { announceFeaturesChanged } from "./lib/featureSignal";
 import { type FeatureState, loadFeatureState } from "./lib/featureState";
 
 /**
@@ -57,6 +54,7 @@ export function useFeatureProgress(
             route: current.route,
           });
         await recordProgress(dir, update);
+        announceFeaturesChanged(); // the Build panel reloads
       } catch (e) {
         console.error("could not record the progress", e);
       }

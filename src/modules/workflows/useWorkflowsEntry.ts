@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { toast } from "sonner";
 import { native } from "@/modules/ai/lib/native";
 import { useSpaces } from "@/modules/spaces";
 import type { Tab } from "@/modules/tabs";
 import type { WorkspaceEnv } from "@/modules/workspace";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 import type { FeatureDialogState } from "./FeatureDialogs";
 import {
   createFeature,
@@ -12,6 +12,7 @@ import {
   resolveRepoRoot,
 } from "./lib/api";
 import { featureDirOf } from "./lib/featurePaths";
+import { announceFeaturesChanged } from "./lib/featureSignal";
 import {
   featureEntries,
   loadSavedFeatures,
@@ -129,6 +130,7 @@ export function useWorkflowsEntry({
   const onCreateFeature = useCallback(
     async (repoRoot: string, name: string) => {
       const featureDir = await createFeature(repoRoot, name);
+      announceFeaturesChanged(); // the Build panel reloads
       openFeatureTab({ repoRoot, feature: name, featureDir });
       setDialog(null);
     },
