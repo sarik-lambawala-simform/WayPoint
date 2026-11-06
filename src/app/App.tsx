@@ -31,7 +31,11 @@ import {
 import { AiComposerProvider } from "@/modules/ai/lib/composer";
 import { native } from "@/modules/ai/lib/native";
 import { CommandPalette, createCommandItems } from "@/modules/command-palette";
-import { FeatureDialogs, useWorkflowsEntry } from "@/modules/workflows"; // fork
+import {
+  BuildPanel,
+  FeatureDialogs,
+  useWorkflowsEntry,
+} from "@/modules/workflows"; // fork
 import { useControlBridge } from "@/modules/control";
 import {
   type EditorPaneHandle,
@@ -1516,6 +1520,19 @@ export default function App() {
                           onAttachToAgent={handleAttachFileToAgent}
                           pathDropTarget={terminalPathDropTarget}
                           visible={!sidebarCollapsed}
+                        />
+                      ) : sidebarView === "build" ? (
+                        <BuildPanel
+                          visible={!sidebarCollapsed}
+                          activeFeature={
+                            activeTab?.kind === "feature"
+                              ? {
+                                  repoRoot: activeTab.repoRoot,
+                                  feature: activeTab.feature,
+                                }
+                              : null
+                          }
+                          onOpenFeature={workflows.onOpenFeature}
                         />
                       ) : (
                         <SourceControlPanel
