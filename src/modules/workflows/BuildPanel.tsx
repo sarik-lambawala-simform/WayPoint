@@ -60,7 +60,9 @@ export function BuildPanel({ visible, activeFeature, onOpenFeature }: Props) {
           <li key={r.feature}>
             <button
               type="button"
-              onClick={() => loaded && onOpenFeature(loaded.repoRoot, r.feature)}
+              onClick={() =>
+                loaded && onOpenFeature(loaded.repoRoot, r.feature)
+              }
               className={cn(
                 "flex w-full items-center rounded-md px-2 py-1 text-left text-[12px] hover:bg-foreground/[0.045]",
                 r.active && "bg-foreground/[0.07]",
