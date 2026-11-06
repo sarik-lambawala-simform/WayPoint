@@ -48,7 +48,7 @@ function ChipView({ chip }: { chip: Chip }) {
     <span
       title={chip.kind === "error" ? chip.message : undefined}
       className={cn(
-        "ml-2 max-w-[60%] shrink-0 truncate rounded px-1.5 py-px text-[10px] leading-4",
+        "ml-2 shrink-0 rounded px-1.5 py-px text-[10px] leading-4",
         CHIP_TONE[chip.kind],
       )}
     >
@@ -109,8 +109,7 @@ export function BuildPanel({ visible, activeFeature, onOpenFeature }: Props) {
       );
       if (mine === seq.current) setLoaded({ repoRoot, features });
     } catch (e) {
-      console.error("could not list the features", e);
-      if (mine === seq.current) setLoaded(null);
+      console.error("could not list the features", e); // the previous list stays
     }
   }, [root]);
 

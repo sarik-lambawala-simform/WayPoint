@@ -18,11 +18,14 @@ function chipOf(state: FeatureState): Chip {
   const stages = state.progress?.stages ?? [];
   if (stages.length === 0)
     return { kind: "error", message: "The workflow has no stages." };
-  if (stages.every((s) => s.state === "done" || s.state === "skipped"))
+  // No current Stage is what the tab title calls done, so the panel and the tab agree.
+  const current = state.progress?.current ?? null;
+  if (
+    current === null ||
+    stages.every((s) => s.state === "done" || s.state === "skipped")
+  )
     return { kind: "done" };
-  const at = state.progress?.current;
-  const stage = at !== null && at !== undefined ? stages[at] : undefined;
-  return { kind: "current", stage: (stage ?? stages[0]).name };
+  return { kind: "current", stage: stages[current].name };
 }
 
 const byName = (a: Row, b: Row) => a.feature.localeCompare(b.feature);
