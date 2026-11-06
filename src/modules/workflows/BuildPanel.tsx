@@ -38,6 +38,7 @@ export function BuildPanel({ visible, activeFeature, onOpenFeature }: Props) {
 
   useEffect(() => {
     if (!visible) return;
+    setLoaded(null); // never show the previous Space's rows while the new list loads
     void load();
   }, [visible, load]);
 
@@ -64,7 +65,7 @@ export function BuildPanel({ visible, activeFeature, onOpenFeature }: Props) {
                 loaded && onOpenFeature(loaded.repoRoot, r.feature)
               }
               className={cn(
-                "flex w-full items-center rounded-md px-2 py-1 text-left text-[12px] hover:bg-foreground/[0.045]",
+                "flex w-full items-center rounded-md px-2 py-1 text-left text-[12px] outline-none hover:bg-foreground/[0.045] focus-visible:ring-2 focus-visible:ring-primary/40",
                 r.active && "bg-foreground/[0.07]",
               )}
             >
