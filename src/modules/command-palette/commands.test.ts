@@ -50,6 +50,7 @@ function baseContext(
     openRepo: noop, // fork
     openFeature: noop, // fork
     newFeature: noop, // fork
+    showBuild: noop, // fork
     newSpace: noop,
     switchSpace: noop,
     ...over,

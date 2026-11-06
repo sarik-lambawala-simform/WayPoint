@@ -1306,6 +1306,7 @@ export default function App() {
             openRepo: () => void workflows.openRepo(), // fork
             openFeature: () => void workflows.openFeature(), // fork
             newFeature: () => void workflows.newFeature(), // fork
+            showBuild: () => openSidebarView("build"), // fork
           })
         : [],
     [
@@ -1332,6 +1333,7 @@ export default function App() {
       workflows.openRepo,
       workflows.openFeature,
       workflows.newFeature,
+      openSidebarView,
     ],
   );
 
@@ -1533,6 +1535,8 @@ export default function App() {
                               : null
                           }
                           onOpenFeature={workflows.onOpenFeature}
+                          onNewFeature={() => void workflows.newFeature()}
+                          onOpenRepo={() => void workflows.openRepo()}
                         />
                       ) : (
                         <SourceControlPanel

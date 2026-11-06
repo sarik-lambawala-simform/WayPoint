@@ -66,6 +66,7 @@ export type CommandPaletteActionContext = {
   openRepo: () => void;
   openFeature: () => void;
   newFeature: () => void;
+  showBuild: () => void;
 };
 
 const noop = () => {};
@@ -154,6 +155,14 @@ export function createCommandItems(
       keywords: ["feature", "scratch", "workflow", "create"],
       icon: DashboardSquare01Icon,
       run: ctx.newFeature,
+    },
+    {
+      id: "workflows.showBuild",
+      title: "Show Build panel",
+      group: "Spaces",
+      keywords: ["build", "panel", "feature", "workflow", "sidebar"],
+      icon: DashboardSquare01Icon,
+      run: ctx.showBuild,
     },
     ...ctx.spaces.map((sp) => ({
       id: `spaces.switch.${sp.id}`,
