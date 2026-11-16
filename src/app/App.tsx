@@ -31,6 +31,11 @@ import {
 import { AiComposerProvider } from "@/modules/ai/lib/composer";
 import { native } from "@/modules/ai/lib/native";
 import { CommandPalette, createCommandItems } from "@/modules/command-palette";
+import {
+  BuildPanel,
+  FeatureDialogs,
+  useWorkflowsEntry,
+} from "@/modules/workflows"; // fork
 import { useControlBridge } from "@/modules/control";
 import {
   type EditorPaneHandle,
@@ -179,6 +184,7 @@ export default function App() {
     closeAiDiffTab,
     openGitDiffTab,
     openCommitHistoryTab,
+    openFeatureTab, // fork
     openCommitFileDiffTab,
     closeTab,
     closeTabs,
@@ -1186,6 +1192,17 @@ export default function App() {
     return meta.id;
   }, [activeCwd, home, workspaceEnv, newTab, setActiveSpaceForNewTabs]);
 
+  // fork: WayPoint workflows entry points and feature tab reopen
+  const workflows = useWorkflowsEntry({
+    tabs,
+    booted,
+    spacesHydrated,
+    workspaceEnv,
+    openFeatureTab,
+    newTab,
+    setActiveSpaceForNewTabs,
+  });
+
   const handleDeleteSpace = useCallback(
     (id: string) => {
       const nextSpaceId = useSpaces.getState().remove(id);
@@ -1286,6 +1303,10 @@ export default function App() {
             openSpacesOverview: () => setSwitcherOpen(true),
             newSpace: () => void handleNewSpace(),
             switchSpace: (id) => useSpaces.getState().setActive(id),
+            openRepo: () => void workflows.openRepo(), // fork
+            openFeature: () => void workflows.openFeature(), // fork
+            newFeature: () => void workflows.newFeature(), // fork
+            showBuild: () => openSidebarView("build"), // fork
           })
         : [],
     [
@@ -1309,6 +1330,10 @@ export default function App() {
       askFromSelection,
       activeSpaceId,
       handleNewSpace,
+      workflows.openRepo,
+      workflows.openFeature,
+      workflows.newFeature,
+      openSidebarView,
     ],
   );
 
@@ -1498,6 +1523,21 @@ export default function App() {
                           pathDropTarget={terminalPathDropTarget}
                           visible={!sidebarCollapsed}
                         />
+                      ) : sidebarView === "build" ? (
+                        <BuildPanel
+                          visible={!sidebarCollapsed}
+                          activeFeature={
+                            activeTab?.kind === "feature"
+                              ? {
+                                  repoRoot: activeTab.repoRoot,
+                                  feature: activeTab.feature,
+                                }
+                              : null
+                          }
+                          onOpenFeature={workflows.onOpenFeature}
+                          onNewFeature={() => void workflows.newFeature()}
+                          onOpenRepo={() => void workflows.openRepo()}
+                        />
                       ) : (
                         <SourceControlPanel
                           open
@@ -1545,6 +1585,11 @@ export default function App() {
                         onOpenCommitFile={openCommitFileDiffTab}
                         onGitHistorySearchHandle={setGitHistoryHandle}
                         onSetMarkdownView={setMarkdownView}
+                        onFeatureTitle={(id, title) => updateTab(id, { title })} // fork
+                        onOpenFeaturePath={(path) => handleOpenFile(path, true)} // fork
+                        onSwitchEnv={handleWorkspaceChange} // fork
+                        onActivateTab={setActiveId} // fork
+                        onOpenMarkdown={newMarkdownTab} // fork
                       />
                     </div>
 
@@ -1637,6 +1682,14 @@ export default function App() {
             onOpenChange={setNewEditorOpen}
             rootPath={explorerRoot ?? home}
             onCreated={(path) => openFileTab(path)}
+          />
+
+          {/* fork: WayPoint feature dialogs */}
+          <FeatureDialogs
+            state={workflows.dialog}
+            onClose={workflows.closeDialog}
+            onOpenFeature={workflows.onOpenFeature}
+            onCreateFeature={workflows.onCreateFeature}
           />
 
           <UpdaterDialog />
